@@ -35,5 +35,5 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 /** "26 Nov 14:00 UTC" for an ISO UTC string: the short form for a tight card. Anything else is shown as given. */
 export function formatDataDateShort(iso: string): string {
   const m = /^\d{4}-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(iso);
-  return m ? `${Number(m[2])} ${MONTHS[Number(m[1]) - 1]} ${m[3]} UTC` : iso;
+  return m ? `${Number(m[2])}\u00A0${MONTHS[Number(m[1]) - 1]} ${m[3]}\u00A0UTC` : iso;
 }

@@ -4,8 +4,8 @@ import { DOCS, type DocSlug } from "@/lib/ww/docs";
 import "./docs.css";
 
 /**
- * The frame every docs page sits in: the page header, the body, and previous and next links at the bottom, built from DOCS (the one list of
- * docs pages, in reading order). The hub passes no `current` and gets no links.
+ * The frame every docs page sits in: the page header, a small list of the docs pages with the current one marked, the body, and previous and
+ * next links at the bottom, all built from DOCS (the one list of docs pages, in reading order). The hub passes no `current` and gets no links.
  */
 export default function DocsFrame({ header, current, children }: { header: ReactNode; current?: DocSlug; children: ReactNode }) {
   const at = current ? DOCS.findIndex((d) => d.slug === current) : -1;
@@ -14,6 +14,25 @@ export default function DocsFrame({ header, current, children }: { header: React
   return (
     <div className="ww-docs">
       {header}
+      {at >= 0 ? (
+        <nav className="ww-docsnav" aria-label="Docs pages" data-testid="docs-nav">
+          <ul>
+            {DOCS.map((d) => (
+              <li key={d.slug}>
+                {d.slug === current ? (
+                  <span className="ww-docsnav__item ww-docsnav__item--current" aria-current="page">
+                    {d.title}
+                  </span>
+                ) : (
+                  <Link className="ww-docsnav__item" href={`/docs/${d.slug}`}>
+                    {d.title}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
       {children}
       {prev || next ? (
         <nav className="ww-docspager" aria-label="Previous and next docs page" data-testid="docs-pager">

@@ -379,9 +379,15 @@ html:not([data-ww-scroll="custom"]) .ww-scrolltrack { display: none; }
   .ww-scrolltrack { display: none !important; }
 }
 
-/* Docs home: a card per page. */
-.ww-grid--docs { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
-.ww-grid--docs .ww-card { min-height: 4.5rem; display: flex; flex-direction: column; justify-content: center; }
+/* Docs home: a card per page, in even rows: 1 column on a phone, 2 on a tablet, 3 on a desktop (6 pages: 3 + 3 on a desktop, never a lone card). */
+.ww-grid--docs { grid-template-columns: 1fr; }
+.ww-grid--docs .ww-card { box-sizing: border-box; height: 100%; min-height: 4.5rem; display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; }
+@media (min-width: 30rem) {
+  .ww-grid--docs { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 56rem) {
+  .ww-grid--docs { grid-template-columns: repeat(3, 1fr); }
+}
 /* Sources: one full width card per source, so a long licence line is not squeezed. The card opens with two chips (in use, commercial use), then the credit,
    the licence and the terms. From 52 rem the credit sits left and the licence lines right. The id is the anchor the footer and the data pages link to. */
 .ww-sources { display: grid; grid-template-columns: 1fr; gap: var(--ww-space-2); list-style: none; margin: 0; padding: 0; }

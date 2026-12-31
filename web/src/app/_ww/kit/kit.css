@@ -150,6 +150,7 @@
 }
 .ww-risk[data-ink="dark"] { color: var(--ww-charcoal); }
 .ww-risk[data-ink="light"] { color: var(--ww-offwhite); }
+.ww-risk__word { overflow-wrap: normal; }
 .ww-risk__value { padding-left: 0.5rem; border-left: 1px solid currentColor; }
 
 /* Stat */

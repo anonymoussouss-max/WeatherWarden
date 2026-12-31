@@ -1,12 +1,44 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import ApiDocPage from "@/app/docs/api/page";
+import DocsPage from "@/app/docs/page";
 import DocPage from "@/app/docs/[slug]/page";
 import { DOCS } from "@/lib/ww/docs";
 
 afterEach(cleanup);
 
 const page = async (slug: string) => render(await DocPage({ params: Promise.resolve({ slug }) }));
+
+describe("docs page nav and hub cards", () => {
+  it("lists every docs page on a docs page, links the others and marks the current one", async () => {
+    for (const d of DOCS.filter((d) => d.slug !== "api")) {
+      const { unmount } = await page(d.slug);
+      const nav = screen.getByTestId("docs-nav");
+      const current = within(nav).getByText(d.title);
+      expect(current).toHaveAttribute("aria-current", "page");
+      expect(within(nav).queryByRole("link", { name: d.title })).toBeNull();
+      for (const other of DOCS.filter((o) => o.slug !== d.slug)) {
+        expect(within(nav).getByRole("link", { name: other.title })).toHaveAttribute("href", `/docs/${other.slug}`);
+      }
+      unmount();
+    }
+    render(<ApiDocPage />);
+    const nav = screen.getByTestId("docs-nav");
+    expect(within(nav).getByText("API")).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "FAQ" })).toHaveAttribute("href", "/docs/faq");
+  });
+
+  it("the docs hub shows a card per page with its one-line description", () => {
+    render(<DocsPage />);
+    const list = screen.getByTestId("docs-list");
+    expect(within(list).getAllByRole("link")).toHaveLength(DOCS.length);
+    for (const d of DOCS) {
+      const link = within(list).getByRole("link", { name: new RegExp(`^${d.title}`) });
+      expect(link).toHaveAttribute("href", `/docs/${d.slug}`);
+      expect(link).toHaveTextContent(d.summary);
+    }
+  });
+});
 
 describe("previous and next links on the docs pages", () => {
   it("follow the order of DOCS, with none before the first page and none after the last", async () => {

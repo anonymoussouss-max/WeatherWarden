@@ -15,8 +15,7 @@
 }
 .ww-metric { min-width: 0; overflow: hidden; }
 .ww-metric .ww-stat__num { font-size: 2.5rem; }
-.ww-metric .ww-stat__date time { white-space: nowrap; }
-.ww-metric .ww-risk { max-width: 100%; }
+.ww-metric .ww-risk { max-width: 100%; flex-wrap: wrap; }
 /* in a narrow card the state word and its extra wrap onto two lines, so the dot between them would start a line: drop it there */
 @media (max-width: 40rem) {
   .ww-metric .ww-state__extra::before { display: none; }

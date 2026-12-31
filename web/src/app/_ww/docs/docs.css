@@ -1,4 +1,19 @@
-/* Docs pages. Only the previous and next links so far; tokens only, one card style (1px border, 8px radius, no shadow). */
+/* Docs pages: a compact header (so short pages do not look hollow), the docs nav, previous and next links and code boxes; tokens only,
+   one card style (1px border, 8px radius, no shadow). */
+.ww-docs .ww-pagehead { margin-bottom: var(--ww-space-3); padding-bottom: var(--ww-space-2); }
+.ww-docs .ww-pagehead h1 { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); }
+.ww-docsnav { margin: 0 0 var(--ww-space-3); }
+.ww-docsnav ul { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.ww-shell .ww-docsnav__item {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ww-border);
+  border-radius: var(--ww-radius-sm);
+  font-size: var(--ww-fs-small);
+  text-decoration: none;
+}
+.ww-shell a.ww-docsnav__item:hover { border-color: var(--ww-accent); }
+.ww-shell .ww-docsnav__item--current { border-color: var(--ww-accent); color: var(--ww-fg); font-weight: 600; }
 .ww-docspager {
   display: grid;
   grid-template-columns: 1fr 1fr;
